@@ -1,0 +1,97 @@
+GROWMATE — SELLER CENTER UPDATE
+Paket overlay untuk ZIP GROWMATE (2)(1).zip, bukan project Laravel mandiri.
+
+INSTALASI WINDOWS
+1. Backup D:\GROWMATE dan database growmate_db (export melalui phpMyAdmin).
+2. Hentikan php artisan serve. Ekstrak isi ZIP langsung ke D:\GROWMATE (folder app, routes, resources, database, public, bootstrap sejajar dengan artisan). Pilih Replace/Overwrite. Jangan buat folder GROWMATE di dalam GROWMATE.
+3. Buka PowerShell pada D:\GROWMATE, jalankan:
+   php artisan optimize:clear
+   php artisan migrate
+   php artisan storage:link
+   php artisan route:list --path=seller
+   php artisan serve
+   Jika public/storage sudah ada dan link masih benar, lewati storage:link.
+4. Ctrl+F5. Login sebagai Seller terverifikasi. Jangan migrate:fresh atau menjalankan seeder ulang.
+
+FITUR DAN KEPUTUSAN
+- Semua tujuh menu termasuk Dashboard memiliki route. Produk: CRUD dengan nonaktifkan sebagai pengganti hapus permanen, upload foto, filter kategori, stok.
+- Starter Kits: susun produk sendiri, CRUD, foto; harga paket = jumlah harga produk terkini. Isi paket masuk keranjang sebagai produk individual; diskon/bundel harga tetap belum tersedia. Paket lama tanpa pemilik tetap mengikuti alur WhatsApp lama.
+- Pesanan: hanya pesanan toko sendiri yang sudah dibayar; data pengiriman, resi, bukti privat; Customer bisa konfirmasi penerimaan per toko dan melaporkan kendala, Seller bisa merespons. Komisi dicatat/diakui sesuai alur.
+- Journal: draft, pengajuan, edit/hapus, gambar, persetujuan/penolakan Admin, publikasi hanya setelah persetujuan. Edit artikel terbit membuatnya kembali nonpublik hingga disetujui.
+- Informasi Toko: nama/deskripsi/kontak/alamat/logo/banner, halaman toko publik, permintaan aktivasi ulang tersimpan.
+- Statistik: periode, nilai penjualan produk selesai, unit, komisi, nilai bersih tercatat, tren dan produk terlaris. Nilai bersih bukan pencairan dana.
+- Checkout: perbaikan variabel undefined, tarif komisi diambil sekali, larangan membeli produk sendiri, pemeriksaan toko aktif. Webhook: verifikasi status ke Midtrans dan pengecualian CSRF khusus webhook; perlu pengujian sandbox.
+- Dashboard Admin: daftar komisi menggantikan daftar pesanan individual. Rute admin pengelolaan pesanan lama dinonaktifkan. Data riwayat tidak dihapus.
+- Toko nonaktif tidak boleh membuat/mengedit produk, kit, jurnal atau profil; pesanan lama dapat diproses. Penyaringan toko nonaktif pada katalog dan checkout. Upload produk pertama dan aktivitas operasional dicatat.
+
+PENGUJIAN DI LINGKUNGAN INI
+- 69 file PHP app/routes/migration/bootstrap lolos php -l.
+- 64 Blade dikompilasi dan 52 hasil kompilasi lolos php -l.
+- Laravel route:list berhasil, 101 route terdaftar, 30 route bernama seller.*, tujuh route menu terverifikasi.
+- Tidak dapat menjalankan migration MySQL atau HTTP render end-to-end: PHP sandbox tidak memiliki PDO driver, mbstring (mb_split) dan DOM. Tidak ada kredensial gateway yang digunakan.
+
+CHECKLIST UJI LOKAL (GUNAKAN DATABASE UJI DAN MIDTRANS SANDBOX)
+1. Login Seller A dan B; buka semua menu, coba ID produk/paket/artikel/pesanan toko lain => ditolak.
+2. Tambah produk berfoto; lihat Dashboard, katalog, kategori; ubah stok/harga; nonaktifkan lalu aktifkan lagi melalui Edit.
+3. Buat kit berisi dua produk; lihat publik; tambahkan ke keranjang pembeli; pastikan stok dan harga benar.
+4. Buat artikel draft dan ajukan; Admin setujui; lihat Journal publik; ubah artikel dan periksa proses moderasi ulang.
+5. Perbarui logo/banner toko, buka halaman toko publik.
+6. Gunakan akun Customer terpisah, checkout dua Seller dengan Midtrans sandbox; periksa pembayaran, stok, catatan komisi tertunda (jangan gunakan pembayaran nyata).
+7. Seller hanya melihat subpesanan sendiri; kirim dengan resi/bukti; Customer konfirmasi setiap subpesanan. Cek status selesai dan komisi diakui, statistik seller, dashboard admin.
+8. Laporkan kendala pengiriman dan periksa komisi ditahan serta tanggapan Seller.
+
+BELUM SELESAI / ADMIN ROADMAP
+- Penonaktifan/aktivasi ulang manual oleh Admin, audit tindakan, peringatan, scheduler ketidakaktifan Seller, dan UI pemrosesan permintaan aktivasi ulang. Toggle penonaktifan otomatis tetap OFF.
+- Auto-complete pengiriman tidak dijadwalkan dalam patch ini; service mendukung jalur otomatis tetapi perlu kebijakan dan penyelesaian sengketa lengkap.
+- Resolusi sengketa oleh Admin, refund penuh/sebagian, rekonsiliasi Midtrans, reservasi stok saat checkout, payout Seller, biaya gateway dan pengujian keamanan masih perlu dikerjakan sebelum produksi.
+- Grafik/export laporan komisi Admin dan uji menyeluruh masih tertunda.
+- Produk lama tanpa store_id tetap tampil pada katalog warisan tetapi tidak bisa checkout sampai diberikan pemilik toko melalui proses yang sah.
+- ZIP tidak memuat .env, vendor, node_modules, file database, KTP, log, cache, atau data upload pribadi. Database dan file lokal lama harus dipertahankan.
+
+FILE UPDATE (46):
+app/Http/Controllers/AdminController.php
+app/Http/Controllers/CartController.php
+app/Http/Controllers/ChatController.php
+app/Http/Controllers/CheckoutController.php
+app/Http/Controllers/PaymentWebhookController.php
+app/Http/Controllers/ProfileController.php
+app/Http/Controllers/SellerController.php
+app/Http/Controllers/SellerOrderController.php
+app/Http/Controllers/SellerProductController.php
+app/Http/Controllers/SellerWorkspaceController.php
+app/Http/Controllers/StoreController.php
+app/Models/Article.php
+app/Models/Product.php
+app/Models/StarterKit.php
+app/Models/Store.php
+app/Services/CommissionService.php
+app/Services/MidtransService.php
+app/Services/SellerOrderCompletion.php
+bootstrap/app.php
+database/migrations/2026_12_07_070000_add_seller_workspace_fields.php
+public/css/seller.css
+resources/views/admin/articles.blade.php
+resources/views/admin/dashboard.blade.php
+resources/views/layouts/seller.blade.php
+resources/views/pages/article.blade.php
+resources/views/pages/articles.blade.php
+resources/views/pages/home.blade.php
+resources/views/pages/order-detail.blade.php
+resources/views/pages/product.blade.php
+resources/views/pages/seller-store.blade.php
+resources/views/pages/shop.blade.php
+resources/views/pages/starter-kit-detail.blade.php
+resources/views/pages/starter-kits.blade.php
+resources/views/seller/dashboard.blade.php
+resources/views/seller/journal/form.blade.php
+resources/views/seller/journal/index.blade.php
+resources/views/seller/kits/form.blade.php
+resources/views/seller/kits/index.blade.php
+resources/views/seller/layout.blade.php
+resources/views/seller/orders/index.blade.php
+resources/views/seller/orders/show.blade.php
+resources/views/seller/products/form.blade.php
+resources/views/seller/products/index.blade.php
+resources/views/seller/statistics.blade.php
+resources/views/seller/store.blade.php
+routes/web.php

@@ -1,0 +1,13 @@
+{
+  "public/css/app.css": {
+    "file": "assets/app-X7gLMpjv.css",
+    "src": "public/css/app.css",
+    "isEntry": true
+  },
+  "public/js/app.js": {
+    "file": "assets/app-gNZ69mwi.js",
+    "name": "app",
+    "src": "public/js/app.js",
+    "isEntry": true
+  }
+}

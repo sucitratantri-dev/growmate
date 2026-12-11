@@ -1,0 +1,71 @@
+
+@extends('layouts.app')
+
+@section('title', $article->title)
+
+@section('content')
+    <div class="article-reading-top">
+        <a class="text-arrow" href="{{ route('articles') }}">
+            <i data-lucide="arrow-left"></i>
+            Kembali ke journal
+        </a>
+
+        <span>THE GROWMATE JOURNAL · VOL. 01</span>
+    </div>
+
+    <article class="reading-layout">
+        <aside class="reading-side">
+            <div class="reading-book">
+                <div class="reading-book-cover">
+                    <small>GROWMATE JOURNAL</small>
+
+                    <i data-lucide="sprout"></i>
+
+                    <b>
+                        Grow<br>
+                        with care.
+                    </b>
+
+                    <span>NOTES FOR YOUR LITTLE GARDEN</span>
+                </div>
+            </div>
+
+            <small>
+                TURN THE PAGE<br>
+                AT YOUR OWN PACE
+            </small>
+        </aside>
+
+        <div class="reading-content">
+            <span class="eyebrow">
+                GROW NOTES · {{ optional($article->published_at)->format('d M Y') }}
+            </span>
+
+            <h1>{{ $article->title }}</h1>
+            @if($article->store_id)<p>Oleh {{ $article->store?->store_name ?? 'Seller Growmate' }}</p>@endif
+            @if($article->image)<img src="{{ \App\Services\PublicMedia::url($article->image) }}" alt="{{ $article->title }}" style="width:100%;max-height:400px;object-fit:cover;border-radius:12px;margin:15px 0">@endif
+
+            <p class="reading-excerpt">
+                {{ $article->excerpt }}
+            </p>
+
+            <div class="reading-divider">
+                <span>✿</span>
+            </div>
+
+            <div class="article-copy">
+                {!! nl2br(e($article->body)) !!}
+            </div>
+
+            <div class="reading-end">
+                <i data-lucide="sprout"></i>
+                <span>Keep growing, one little step at a time.</span>
+            </div>
+
+            <a class="btn" href="{{ route('articles') }}">
+                <i data-lucide="book-open"></i>
+                Jelajahi cerita lainnya
+            </a>
+        </div>
+    </article>
+@endsection

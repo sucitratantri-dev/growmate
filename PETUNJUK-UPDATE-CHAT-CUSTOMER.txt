@@ -1,0 +1,56 @@
+GROWMATE — UPDATE GABUNGAN CUSTOMER + CHAT + SELLER + ADMIN
+===========================================================
+Paket ini merupakan overlay/update untuk source GROWMATE (2)(1).zip yang dikirim sebelumnya. Paket memuat kembali seluruh file pada GROWMATE-ADMIN-SELLER-UPDATE.zip dengan perubahan terbaru. Tidak berisi .env, vendor, database, KTP, atau foto pribadi. Jangan menimpa project ini dengan ZIP update yang lebih lama setelah instalasi.
+
+INSTALASI WINDOWS
+1. Hentikan php artisan serve dan schedule:work (Ctrl+C), backup folder D:\GROWMATE dan export database growmate_db.
+2. Ekstrak isi ZIP langsung ke D:\GROWMATE, pilih Replace. Jangan membuat folder GROWMATE di dalam GROWMATE.
+3. Buka PowerShell: cd D:\GROWMATE
+4. php artisan optimize:clear
+5. php artisan migrate
+6. php artisan storage:link (jika link sudah tersedia dan berfungsi, lewati).
+7. php artisan route:list --path=chat
+8. php artisan serve
+9. Buka http://127.0.0.1:8000 lalu Ctrl+F5. Jangan jalankan migrate:fresh atau rollback migration untuk sekadar memperbaiki tampilan.
+
+FITUR CHAT
+- Ikon Customer di navbar, satu room per pasangan pembeli dan toko; room muncul di inbox setelah pesan pertama dikirim. Draft kartu produk tidak otomatis dikirim.
+- Customer dapat menghubungi Seller dari produk, Starter Kit, toko publik, dan pesanan dibayar. Seller dapat membuka Chat Pelanggan atau Chat Customer dari detail pesanan dibayar. Seller yang berbelanja memakai inbox Customer terpisah.
+- Kartu produk/paket dan pesanan membawa referensi yang diverifikasi server. Harga di kartu adalah snapshot saat dikirim, bukan penawaran harga yang mengikat. Detail produk yang sudah nonaktif dapat tidak tersedia.
+- Pesan teks, balas pesan, foto JPG/PNG/WebP maksimal 4 MB, unread badge, centang baca, polling pesan setiap 5 detik, inbox otomatis, pencarian, arsip pribadi, quick reply, dan pelaporan pesan.
+- Pengaturan Chat Seller: sambutan pertama, balasan di luar jam buka, jam harian WIB, maksimal 10 template. Balasan otomatis OFF secara default, balasan di luar jam pelayanan maksimal satu kali per hari per room dan diutamakan daripada sambutan jika keduanya aktif.
+- Toko nonaktif tidak dapat membuat percakapan penjualan baru, tetapi chat yang sudah ada serta komunikasi tentang pesanan dibayar tetap dapat dilakukan. Seller tidak boleh chat dengan tokonya sendiri.
+- Foto chat disimpan di disk local privat; URL foto memeriksa peserta. Admin hanya dapat membuka pesan/foto yang dilaporkan dari Laporan Platform > Laporan Chat. Akses laporan dan keputusan dicatat.
+- Tidak ada WebSocket, voice/video call, push notification saat browser tertutup, indikator mengetik, emoji picker khusus, atau scan antivirus. Polling berhenti saat tab tidak terlihat. Foto dapat membawa metadata asli; jangan mengunggah KTP atau data sensitif melalui chat.
+
+CUSTOMER
+- Hapus ikon chat ganda setelah footer dan pemanggilan JS modul ganda. Ikon lokal untuk placeholder yang sebelumnya belum memiliki renderer.
+- Profil dan riwayat pembelian tetap tersedia untuk Seller sebagai pembeli.
+- Belanja: pencarian nama produk/toko, filter stok tersedia, reset, informasi toko di kartu produk, jumlah kategori berdasarkan produk visible.
+- Tombol beli produk sendiri, produk tanpa toko, atau stok kosong diblokir pada detail dan katalog. Keranjang dapat diperbarui walau semua barang tidak tersedia.
+- Riwayat pembelian menampilkan status per toko, dengan tombol chat untuk pesanan dibayar.
+- Tampilan Chat responsif dan mengikuti tema hijau/krem. Tidak mengganti total desain seluruh halaman Customer.
+
+PENGUJIAN LOKAL (gunakan dua browser atau profil browser terpisah)
+1. Login Customer A dan Seller B (toko approved, operational active, account active). Pastikan ada produk milik B.
+2. Customer buka produk B, tekan Chat Seller. Kartu produk tampil sebagai draft, belum terkirim; ketik pertanyaan dan Kirim.
+3. Seller B buka Chat Pelanggan; pesan dan badge muncul. Balas, cek Customer menerima tanpa refresh. Uji centang baca.
+4. Customer kirim produk berbeda dari toko B: harus tetap di room yang sama. Uji Starter Kit, kartu produk rekomendasi, foto, balas, arsip, pencarian, dan pemulihan arsip.
+5. Aktifkan sambutan/jam pelayanan di Pengaturan Chat, uji dengan pembeli baru. Matikan lagi jika tidak diperlukan.
+6. Buat transaksi Sandbox Midtrans: setelah paid, uji Chat Seller dari riwayat/ detail pesanan dan Chat Customer dari Seller Center. Jangan memalsukan status paid di database untuk pembayaran nyata.
+7. Login Customer C atau Seller toko lain. URL room, feed, atau foto milik A/B harus 403. Coba menempel ID produk/order dari toko lain: tidak boleh dikirim. Admin tidak boleh membuka room biasa.
+8. Laporkan satu pesan pihak lain. Admin buka Laporan Platform > Laporan Chat, lihat pesan/foto yang dilaporkan, putuskan laporan, cek log. Admin tidak memperoleh riwayat lengkap room.
+9. Uji tampilan HP, filter Belanja, keranjang produk habis/nonaktif, akun Seller sebagai Customer, dan halaman Admin sebelumnya.
+10. Periksa php artisan schedule:list. Scheduler dan fitur otomatis Admin tetap mengikuti PETUNJUK-UPDATE-ADMIN.txt. Biarkan auto-deactivate OFF sampai uji selesai.
+
+HASIL PEMERIKSAAN DI LINGKUNGAN PEMBUATAN
+- 76 file PHP (app, routes, migration, bootstrap) lolos php -l.
+- 60 Blade dikompilasi dan hasilnya lolos php -l.
+- 112 route terdaftar, termasuk 21 route chat; tidak ada nama route ganda.
+- 4 file JS baru lolos node --check.
+- Tidak tersedia driver PDO MySQL/SQLite pada lingkungan ini; migration, query, tampilan browser, keamanan runtime, pembayaran, dan pengiriman pesan dua akun BELUM diuji end-to-end. Tidak ada klaim production-ready.
+- Beberapa template Admin lama untuk kelola produk/paket/pesanan masih ada di source awal tetapi tidak terhubung ke route aktif, sesuai pemisahan peran Admin dan Seller. Tidak diaktifkan kembali.
+- Migration chat menyatukan room duplikat lama sambil mempertahankan pesan. Backup penting; pemisahan kembali room yang sudah digabung tidak dilakukan otomatis saat rollback.
+
+ADMIN / ROADMAP
+Implementasi Admin sebelumnya dipertahankan. Pengawasan Seller sekarang juga mencatat pengiriman balasan chat manual dari toko aktif sebagai aktivitas pengelolaan toko. Auto-reply tidak memperbarui aktivitas Seller. Pengujian komisi/Midtrans, Scheduler, penonaktifan/aktivasi toko, sengketa, refund, reservasi stok, pencairan Seller, dan keamanan end-to-end masih harus diselesaikan. Refund sebagian dan payout otomatis belum lengkap. Laporan chat baru juga perlu diuji secara lokal.

@@ -1,0 +1,29 @@
+
+/* DETAIL PRODUK */
+.product-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 35px 0;
+}
+
+.detail-image {
+    height: 440px;
+    background: #e4eadf;
+    display: grid;
+    place-items: center;
+    font-size: 9rem;
+}
+
+/* SPESIFIKASI PRODUK */
+.spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.spec-grid div {
+    background: var(--paper);
+    padding: 22px;
+    border: 1px solid var(--line);
+}

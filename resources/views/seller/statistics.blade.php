@@ -1,0 +1,9 @@
+@extends('seller.layout')
+@section('title','Statistik Penjualan')
+@section('content')
+<div class="seller-page-header"><div><span class="seller-eyebrow">GROWTH REPORT</span><h1>Statistik Penjualan</h1><p>Pesanan selesai dan komisi yang diakui pada periode terpilih.</p></div></div>
+<form method="GET" class="gm-work-filter seller-panel"><label>Mulai<input type="date" name="from" value="{{ $from }}"></label><label>Akhir<input type="date" name="to" value="{{ $to }}"></label><button class="gm-work-btn">Terapkan</button></form>
+<div class="seller-summary-grid gm-work-space">@foreach(['sales'=>'Penjualan produk','sold'=>'Unit terjual','orders'=>'Pesanan selesai','fee'=>'Komisi platform','net'=>'Nilai bersih tercatat'] as $key=>$label)<div class="seller-summary-card"><strong>{{ in_array($key,['sales','fee','net'])?'Rp'.number_format($stats[$key],0,',','.'):$stats[$key] }}</strong><span>{{ $label }}</span></div>@endforeach</div><p class="gm-work-muted">Nilai bersih tercatat berasal dari komisi berstatus earned, bukan dana yang sudah ditransfer. Ongkir tidak termasuk.</p>
+<section class="seller-panel gm-work-space"><h2>Tren penjualan</h2>@php $max=max(1,(float)$daily->max('sales')); @endphp @forelse($daily as $d)<div class="gm-stat-bar"><span>{{ $d->day }}</span><div><i style="width:{{ 100*(float)$d->sales/$max }}%"></i></div><strong>Rp{{ number_format($d->sales,0,',','.') }}</strong></div>@empty<p>Belum ada penjualan selesai pada periode ini.</p>@endforelse</section>
+<section class="seller-panel gm-work-space"><h2>Produk terlaris</h2><div class="gm-work-table-wrap"><table class="gm-work-table"><thead><tr><th>Produk</th><th>Unit</th><th>Penjualan</th></tr></thead><tbody>@forelse($top as $p)<tr><td>{{ $p->product_name }}</td><td>{{ $p->qty }}</td><td>Rp{{ number_format($p->sales,0,',','.') }}</td></tr>@empty<tr><td colspan="3">Belum ada data.</td></tr>@endforelse</tbody></table></div></section>
+@endsection

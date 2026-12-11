@@ -1,0 +1,49 @@
+/* Scoped registration-only layout; does not modify seller workspace. */
+.gm-seller-registration {max-width:1180px; width:100%; margin:16px auto 36px;}
+.gm-seller-registration .gm-sr-back {margin-bottom:14px;padding:7px 13px;}
+.gm-seller-registration .gm-sr-heading {margin-bottom:20px;}
+.gm-seller-registration .gm-sr-heading .eyebrow {margin-bottom:6px;}
+.gm-seller-registration .gm-sr-heading h1 {font-size:clamp(2rem,3.6vw,3.3rem);margin:0 0 6px;line-height:1.12;}
+.gm-seller-registration .gm-sr-heading p {font-size:13px;line-height:1.5;}
+.gm-seller-registration .gm-sr-layout {grid-template-columns:minmax(0,1fr) 292px;gap:20px;align-items:start;}
+.gm-seller-registration .gm-sr-main {gap:12px; background:#fffdf8;border:1px solid #dfe5d9;border-radius:18px;padding:18px;}
+.gm-seller-registration .gm-sr-card {padding:0 0 14px;border:0;border-bottom:1px solid #e1e7dc;border-radius:0;box-shadow:none;background:transparent;}
+.gm-seller-registration .gm-sr-card:last-child {padding-bottom:0;border:0;}
+.gm-seller-registration .gm-sr-card-head {gap:10px;padding:0;margin:0 0 12px;border:0;}
+.gm-seller-registration .gm-sr-step {width:34px;height:34px;border-radius:9px;font-size:12px;}
+.gm-seller-registration .gm-sr-card-head h2 {font-size:1.4rem;line-height:1.2;margin:0 0 3px;}
+.gm-seller-registration .gm-sr-card-head p {font-size:11px;line-height:1.4;}
+.gm-seller-registration .gm-sr-notice {padding:8px 11px;margin-bottom:12px;line-height:1.5;}
+.gm-seller-registration .gm-sr-fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;}
+.gm-seller-registration .gm-sr-owner-fields {grid-template-columns:repeat(3,minmax(0,1fr));}
+.gm-seller-registration .gm-sr-field {min-width:0;}
+.gm-seller-registration .gm-sr-field label {margin-bottom:5px;}
+.gm-seller-registration .gm-sr-field input,.gm-seller-registration .gm-sr-field textarea {padding:9px 11px;line-height:1.5;}
+.gm-seller-registration .gm-sr-field input {height:40px;}
+.gm-seller-registration #address {height:62px;min-height:40px;}
+.gm-seller-registration #description {height:64px;min-height:56px;}
+.gm-seller-registration .gm-ktp-compact {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:center;padding:12px;background:#f0f4eb;border:1px dashed #a8bda1;border-radius:12px;}
+.gm-seller-registration .gm-ktp-upload {padding:6px;gap:5px;background:transparent;border:0;min-width:0;}
+.gm-seller-registration .gm-ktp-icon {width:36px;height:36px;margin:0;border-radius:9px;}
+.gm-seller-registration .gm-ktp-icon svg {width:24px;height:24px;}
+.gm-seller-registration .gm-ktp-upload > strong {font-size:14px;}
+.gm-seller-registration .gm-ktp-upload > span {font-size:11px;}
+.gm-seller-registration .gm-ktp-upload .gm-ktp-select {padding:7px 16px;margin:0;}
+.gm-seller-registration .gm-ktp-instructions {margin:0;padding:10px;background:transparent;font-size:11px;line-height:1.7;}
+.gm-seller-registration .gm-sr-consent {margin-top:12px;padding-top:12px;gap:9px;}
+.gm-seller-registration .gm-sr-sidebar {position:static;padding:16px;border-radius:18px;}
+.gm-seller-registration .gm-sr-promo {padding:15px;}
+.gm-seller-registration .gm-sr-promo .eyebrow {margin-bottom:7px;}
+.gm-seller-registration .gm-sr-promo h2 {font-size:1.55rem;margin:0 0 8px;}
+.gm-seller-registration .gm-sr-promo img {width:70%;max-width:150px;margin:8px auto;}
+.gm-seller-registration .gm-sr-promo p {line-height:1.5;font-size:11px;}
+.gm-seller-registration .gm-sr-timeline {margin:16px 0;}
+.gm-seller-registration .gm-sr-timeline h3 {margin:0 0 12px;font-size:15px;}
+.gm-seller-registration .gm-sr-timeline-item {margin-bottom:10px;gap:9px;}
+.gm-seller-registration .gm-sr-timeline-item > span {width:26px;height:26px;}
+.gm-seller-registration .gm-sr-timeline-item strong {margin-bottom:2px;}
+.gm-seller-registration .gm-sr-submit {min-height:44px;padding:10px;}
+.gm-seller-registration .gm-sr-security {margin-top:9px;line-height:1.5;}
+.gm-seller-registration .gm-sr-bottom {margin-top:22px;}
+@media(max-width:1000px){.gm-seller-registration .gm-sr-layout{grid-template-columns:minmax(0,1fr) 250px;gap:14px;}.gm-seller-registration .gm-sr-owner-fields{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px){.gm-seller-registration .gm-sr-layout{grid-template-columns:minmax(0,1fr);}.gm-seller-registration .gm-sr-main{padding:15px;}.gm-seller-registration .gm-sr-fields,.gm-seller-registration .gm-sr-owner-fields,.gm-seller-registration .gm-ktp-compact{grid-template-columns:minmax(0,1fr);}.gm-seller-registration .gm-sr-field input,.gm-seller-registration .gm-sr-field textarea{font-size:16px;}.gm-seller-registration .gm-sr-sidebar{padding:16px;}.gm-seller-registration .gm-sr-promo img{max-width:120px;}}

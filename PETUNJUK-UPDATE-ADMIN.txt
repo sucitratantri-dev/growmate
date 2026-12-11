@@ -1,0 +1,48 @@
+GROWMATE — UPDATE SELLER + ADMIN CENTER (kumulatif)
+=================================================
+Paket patch ini mencakup update Seller sebelumnya dan perubahan Admin terbaru.
+Tidak berisi .env, vendor, node_modules, file database, foto KTP atau storage pribadi.
+
+INSTALASI WINDOWS
+1. Backup D:\GROWMATE dan export growmate_db melalui phpMyAdmin. Jangan gunakan migrate:fresh.
+2. Tutup server dan scheduler yang berjalan. Ekstrak isi ZIP ke D:\GROWMATE (app, routes, resources, public, database berada langsung di dalamnya). Replace file yang sama. Pertahankan .env dan storage asli.
+3. Jalankan di PowerShell:
+   cd D:\GROWMATE
+   php artisan optimize:clear
+   php artisan migrate
+   php artisan storage:link  (lewati jika link sudah ada dan berfungsi)
+   php artisan route:list --path=admin
+   php artisan schedule:list
+   php artisan serve
+4. Login ulang melalui http://127.0.0.1:8000/admin/login. Admin menggunakan email dan password; sesi Admin lama akan berakhir dan batas idle 30 menit berlaku pada route Admin.
+
+PENGAWASAN TOKO
+Laporan Platform > Pengawasan Seller > Kelola toko. Admin dapat menonaktifkan atau mengaktifkan toko dengan alasan, serta menolak permintaan aktivasi ulang. Status verifikasi KTP dan role Seller tetap. Akun Customer tetap dapat dipakai. Pesanan lama tetap harus diselesaikan. Seller meminta aktivasi pada Informasi Toko.
+Peringatan ditampilkan pada Seller Center, bukan email/WhatsApp. Waktu dihitung dari persetujuan atau aktivasi ulang (toko tanpa produk), dan aktivitas pengelolaan terakhir (toko pernah upload). Login saja tidak memperbarui aktivitas. Untuk toko lama tanpa tanggal persetujuan yang tercatat, masa monitoring dimulai saat pertama diperiksa. Produk lama yang sudah ada dipakai untuk mengisi timestamp upload pertama.
+Default otomatis OFF (jika sebelumnya telah ON, matikan lewat Pengaturan selama testing). Peringatan tetap berjalan saat OFF. Minimal satu hari antara peringatan aktual, sehingga toko tidak langsung ditutup ketika scheduler baru pertama kali berjalan atau batas waktu dipersingkat. Penjualan baru dihentikan, bukan penghapusan produk.
+
+SCHEDULER (setelah pengujian lokal)
+Untuk uji manual pemeriksaan Seller (pastikan auto OFF): php artisan growmate:monitor-sellers
+Untuk uji penyelesaian administratif pesanan: php artisan growmate:complete-orders
+Perintah kedua dapat benar-benar menyelesaikan pesanan yang memenuhi syarat; gunakan database uji.
+Untuk menjalankan Scheduler lokal, buka terminal kedua:
+   cd D:\GROWMATE
+   php artisan schedule:work
+Monitoring toko tiap 00:00 WIB; penyelesaian pesanan tiap jam. Scheduler tidak berjalan jika terminal ditutup. Di produksi gunakan cron/Task Scheduler sesuai konfigurasi hosting. Jangan mengaktifkan auto-deactivation sampai uji pembatasan toko, notifikasi dan pesanan lama berhasil.
+
+LAPORAN, AUDIT, SENGKETA
+Pendapatan Platform memiliki grafik komisi diakui 30 hari terakhir dan export CSV sesuai filter. Grafik mengikuti tanggal tercatat pada filter dan menampilkan tanggal pengakuan. Statistik kartu seluruh periode. Tidak mencantumkan identitas pembeli. Audit meliputi keputusan Seller, akses KTP, penangguhan akun, moderasi Journal, pengaturan, aktivitas monitoring, dan sengketa. Menu lama Admin untuk mengelola produk/kit telah dilepas dari routing agar Seller yang mengelola toko.
+Sengketa dapat ditangani tanpa refund atau dengan memperpanjang waktu konfirmasi. Admin wajib meninjau keluhan sebelum menyelesaikan sengketa. Jangan menutup sengketa untuk memalsukan penerimaan barang. Pengakuan komisi bukan pencairan dana.
+Webhook memeriksa status Midtrans sebagaimana versi Seller sebelumnya. Refund penuh hanya dibalik bila status dan nominal penuh dikonfirmasi; refund sebagian/nominal tidak jelas masuk refund_review, komisi ditahan untuk rekonsiliasi manual. Tidak ada pengiriman refund atau payout otomatis; stok tidak dikembalikan otomatis. Refund sebagian membutuhkan fitur alokasi dan rekonsiliasi tersendiri. Reservasi stok sebelum pembayaran belum tersedia; konflik pembayaran/stok perlu penanganan manual.
+
+CHECKLIST UJI (database uji dan Midtrans Sandbox)
+- Semua menu Seller dan Admin terbuka; login non-admin tidak bisa masuk Admin.
+- Persetujuan/penolakan Seller, KTP privat, histori keputusan dan pengaturan.
+- Nonaktifkan toko dummy; produk/kit tidak dapat dibeli; Seller masih bisa belanja dan menyelesaikan pesanan lama.
+- Ajukan aktivasi ulang, setujui/tolak dari Admin, cek audit.
+- Dengan auto OFF, ubah tanggal toko dummy melalui Tinker pada database uji, jalankan monitoring, periksa peringatan. Uji tahapan berikutnya dengan tanggal peringatan yang sudah lewat. Uji auto ON hanya pada database dummy; kembalikan OFF setelah uji.
+- Checkout lintas toko, webhook ganda, stok dan komisi per produk, pesanan selesai, sengketa aktif menahan penyelesaian, perpanjangan, export CSV tanpa data pembeli.
+- Uji refund penuh/sebagian dari Sandbox dan rekonsiliasi pembayaran secara manual.
+
+HASIL PEMERIKSAAN PAKET
+73 file PHP lolos php -l; 56 Blade dikompilasi dan PHP hasil kompilasinya lolos php -l; route:list mengenali 95 route (25 admin.*, 30 seller.*); schedule:list mengenali 2 pekerjaan. Ini bukan hasil uji end-to-end. Lingkungan pemeriksaan tidak memiliki driver PDO MySQL/SQLite dan beberapa ekstensi PHP, sehingga migration dan uji transaksi database/gateway belum dijalankan. Tidak ada klaim siap produksi.
